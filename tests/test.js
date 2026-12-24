@@ -191,6 +191,13 @@ test("search is case-insensitive and matches tags", function () {
   assert.ok(a.length > 0, "tag match for 'disk space' found nothing");
 });
 
+test("escapeHtml escapes markup and both quote styles", function () {
+  assert.strictEqual(
+    app.escapeHtml('<a href="x">it\'s & more</a>'),
+    "&lt;a href=&quot;x&quot;&gt;it&#39;s &amp; more&lt;/a&gt;"
+  );
+});
+
 console.log("App shell");
 test("index.html has a search bar and loads data.js and app.js", function () {
   var html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");

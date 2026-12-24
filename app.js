@@ -23,12 +23,15 @@ function filterCommands(commands, query, platform, category) {
   });
 }
 
+// Escape text for both element content and quoted attribute values
+// (e.g. the Copy button's data-copy attribute), so quotes are escaped too.
 function escapeHtml(text) {
   return String(text)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 function platformBadgeClass(platform) {
@@ -176,5 +179,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { filterCommands: filterCommands, normalize: normalize };
+  module.exports = { filterCommands: filterCommands, normalize: normalize, escapeHtml: escapeHtml };
 }
